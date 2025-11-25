@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <title>Tigre Sortudo</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    :root {
+      --bg: #050812;
+      --card: #101528;
+      --accent: #f7b428;
+      --accent2: #f06718;
+      --text: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, #1b2347 0, #050812 60%);
+      color: var(--text);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 420px;
+      background: linear-gradient(145deg, #151b33, #060812);
+      border-radius: 22px;
+      padding: 18px 18px 22px;
+      border: 1px solid rgba(247, 180, 40, 0.35);
+      box-shadow:
+        0 18px 45px rgba(0, 0, 0, 0.8),
+        0 0 0 1px rgba(255, 255, 255, 0.05);
+    }
+
+    .header {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fff 0, #f7b428 30%, #f06718 70%, #3a1200 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow:
+        0 0 18px rgba(247, 180, 40, 0.7),
+        0 0 0 2px rgba(0, 0, 0, 0.7);
+    }
+
+    .title {
+      font-size: 17px;
+      font-weight: 700;
+    }
+
+    .subtitle {
+      font-size: 13px;
+      opacity: 0.8;
+    }
+
+    .info {
+      margin-bottom: 12px;
+      font-size: 13px;
+      background: rgba(3, 7, 24, 0.9);
+      padding: 9px 10px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .info strong {
+      color: var(--accent);
+    }
+
+    .wheel-wrapper {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 6px;
+    }
+
+    .wheel-container {
+      position: relative;
+      width: 230px;
+      height: 230px;
+    }
+
+    .pointer {
+      position: absolute;
+      top: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 0;
+      height: 0;
+      border-left: 14px solid transparent;
+      border-right: 14px solid transparent;
+      border-bottom: 22px solid var(--accent);
+      filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.8));
+      z-index: 2;
+    }
+
+    .wheel {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      border: 6px solid rgba(247, 180, 40, 0.9);
+      background:
+        conic-gradient(
+          #252cf0 0deg 72deg,
+          #f02c81 72deg 144deg,
+          #f7b428 144deg 216deg,
+          #27c07d 216deg 288deg,
+          #9b59ff 288deg 360deg
+        );
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow:
+        0 18px 35px rgba(0, 0, 0, 0.8),
+        0 0 40px rgba(247, 180, 40, 0.45);
+      transition: transform 4s cubic-bezier(0.19, 1, 0.22, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .center {
+      width: 78px;
+      height: 78px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, #fff 0, #f7b428 30%, #f06718 70%, #3a1200 100%);
+      border: 3px solid rgba(0, 0, 0, 0.7);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 19px;
+      font-weight: 800;
+      color: #2b0500;
+    }
+
+    .labels {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+
+    .label {
+      position: absolute;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow:
+        0 1px 2px rgba(0, 0, 0, 0.7),
+        0 0 6px rgba(0, 0, 0, 0.5);
+    }
+
+    .btn {
+      margin-top: 14px;
+      width: 100%;
+      padding: 11px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #2b0500;
+      box-shadow:
+        0 10px 25px rgba(240, 103, 24, 0.6),
+        0 0 0 1px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn:active {
+      transform: translateY(1px) scale(0.99);
+      box-shadow:
+        0 6px 18px rgba(240, 103, 24, 0.6),
+        0 0 0 1px rgba(0, 0, 0, 0.7);
+    }
+
+    .btn[disabled] {
+      opacity: 0.6;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    .result {
+      margin-top: 12px;
+      font-size: 14px;
+      text-align: center;
+    }
+
+    .result-main {
+      margin-top: 4px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--accent);
+    }
+
+    .result-small {
+      margin-top: 3px;
+      font-size: 12px;
+      opacity: 0.75;
+    }
+
+    .footer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 11px;
+      opacity: 0.6;
+    }
+
+    .error {
+      margin-top: 10px;
+      font-size: 12px;
+      color: #ff4d4f;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="header">
+      <div class="avatar">🐯</div>
+      <div>
+        <div class="title">Tigre Sortudo</div>
+        <div class="subtitle">Gire a roleta e dispute o ranking!</div>
+      </div>
+    </div>
+
+    <div class="info">
+      <div>
+        Prêmios: <strong>10 • 20 • 30 • 40 • 50</strong> pontos<br />
+        <span style="font-size: 11px; opacity: .8;">Seu score é o valor do prêmio.</span>
+      </div>
+    </div>
+
+    <div class="wheel-wrapper">
+      <div class="wheel-container">
+        <div class="pointer"></div>
+        <div class="wheel" id="wheel">
+          <div class="center">🎰</div>
+          <div class="labels">
+            <div class="label" style="top: 18px; left: 50%; transform: translateX(-50%);">
+              10
+            </div>
+            <div class="label" style="top: 58px; right: 14px;">
+              20
+            </div>
+            <div class="label" style="bottom: 45px; right: 24px;">
+              30
+            </div>
+            <div class="label" style="bottom: 45px; left: 24px;">
+              40
+            </div>
+            <div class="label" style="top: 58px; left: 14px;">
+              50
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <button class="btn" id="spinBtn">Girar roleta</button>
+
+      <div class="result" id="resultBox">
+        Toque em <strong>Girar roleta</strong> para ver seu prêmio.
+      </div>
+
+      <div class="error" id="errorBox" style="display:none;"></div>
+    </div>
+
+    <div class="footer">
+      Ao final do giro, o score é enviado para o ranking do Telegram.
+    </div>
+  </div>
+
+  <script>
+    const wheel = document.getElementById('wheel');
+    const spinBtn = document.getElementById('spinBtn');
+    const resultBox = document.getElementById('resultBox');
+    const errorBox = document.getElementById('errorBox');
+
+    const prizes = [10, 20, 30, 40, 50];
+    const segmentAngle = 360 / prizes.length;
+
+    let isSpinning = false;
+    let currentRotation = 0;
+
+    const params = new URLSearchParams(window.location.search);
+    const userId = Number(params.get('user_id'));
+    const chatId = Number(params.get('chat_id'));
+    const messageId = Number(params.get('message_id'));
+
+    function spin() {
+      if (isSpinning) return;
+      errorBox.style.display = 'none';
+
+      if (!userId || !chatId || !messageId) {
+        errorBox.textContent = 'Dados de jogo ausentes. Abra o jogo pelo bot.';
+        errorBox.style.display = 'block';
+        return;
+      }
+
+      const index = Math.floor(Math.random() * prizes.length);
+      const prize = prizes[index];
+
+      const segmentCenter = index * segmentAngle + segmentAngle / 2;
+      const rounds = 5;
+      const finalRotation =
+        currentRotation -
+        (rounds * 360 + (360 - segmentCenter));
+
+      isSpinning = true;
+      spinBtn.disabled = true;
+
+      wheel.style.transform = `rotate(${finalRotation}deg)`;
+
+      setTimeout(() => {
+        isSpinning = false;
+        spinBtn.disabled = false;
+        currentRotation = finalRotation % 360;
+
+        showResult(prize);
+        sendScore(prize);
+      }, 4000);
+    }
+
+    function showResult(prize) {
+      resultBox.innerHTML = `
+        <div>🎉 Você ganhou:</div>
+        <div class="result-main">${prize} pontos</div>
+        <div class="result-small">Seu score foi enviado para o ranking do Telegram.</div>
+      `;
+    }
+
+    function sendScore(score) {
+      fetch('/score', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          user_id: userId,
+          chat_id: chatId,
+          message_id: messageId,
+          score: score
+        })
+      })
+        .then(r => r.json())
+        .then(data => {
+          if (!data.ok) {
+            errorBox.textContent = 'Não foi possível registrar seu score.';
+            errorBox.style.display = 'block';
+          }
+        })
+        .catch(err => {
+          console.error(err);
+          errorBox.textContent = 'Erro de conexão ao registrar o score.';
+          errorBox.style.display = 'block';
+        });
+    }
+
+    spinBtn.addEventListener('click', spin);
+  </script>
+</body>
+</html>
